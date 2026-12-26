@@ -10,6 +10,24 @@ const stars=r=>{r=Math.min(5,Math.max(0,Number(r)||0));return '★'.repeat(Math.
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const norm=n=>String(n).toLowerCase().replace(/[^a-z0-9 ]/g,'').split(' ').sort().join(' ');
 
+/* name, background, panel, accent, lines, text, faded text, light or dark */
+const THEMES={auto:['Match device'],
+  midnight:['Midnight','#15102b','#211a40','#ff5c93','#3a3064','#f3efff','#aaa0cf','dark'],
+  ocean:['Ocean','#081c2b','#102c40','#38c7ff','#1f4a66','#eaf8ff','#93bbd1','dark'],
+  forest:['Forest','#0f1f17','#183024','#7ddf8a','#2c5140','#effbf1','#9fc2ab','dark'],
+  crimson:['Crimson','#1d0b0f','#31141b','#ff5a5f','#5a2630','#fff0f0','#cf9ca3','dark'],
+  mono:['Black','#000000','#121212','#f2f2f2','#333333','#f5f5f5','#a3a3a3','dark'],
+  sakura:['Sakura','#fff0f5','#ffffff','#c2255c','#f3c4d6','#3b1424','#85566a','light'],
+  paper:['Paper','#f4f4f1','#ffffff','#2f54c9','#d5d5ce','#1b1d24','#5d606b','light']};
+let theme='auto';
+function setTheme(k){
+  theme=Object.hasOwn(THEMES,k)?k:'auto';
+  const s=document.documentElement.style,[,bg,panel,accent,line,fg,dim,mode]=THEMES[theme];
+  for(const [n,v] of [['--bg',bg],['--panel',panel],['--anime',accent],['--line',line],['--fg',fg],['--dim',dim],['--manga',mode==='light'?'#8f5f00':'#ffc247'],['--movie',mode==='light'?'#00766b':'#45dccb']])bg?s.setProperty(n,v):s.removeProperty(n);
+  s.colorScheme=mode||'';
+  document.querySelector('meta[name=theme-color]').content=bg||'#15102b';
+}
+try{setTheme(localStorage.getItem('kiroku-theme'))}catch(e){}
 const BASE=[];
 for(const t in TYPES)for(const l of CATALOG[t].trim().split('\n')){const [title,year,creator,genres,chars]=l.split('|');BASE.push({key:keyOf(t,title),type:t,title,year:+year,creator,genres:genres.split(','),chars:chars?chars.split(';'):[]})}
 
@@ -95,11 +113,12 @@ const colorOf=it=>safeColor(rec('books',it.key)?.color)||safeColor(rec('lib',it.
 
 async function searchOnline(){
   const q=ui.q.trim();if(!q){$('#onmsg').textContent='Type a title in the search box first.';return}
-  ui.busy=true;ui.online=[];$('#onmsg').textContent='Searching the internet…';
+  const type=ui.type;ui.busy=true;ui.online=[];$('#onmsg').textContent='Searching the internet…';
   const jobs=[];
   for(const t of ['anime','manga'])if(!ui.type||ui.type===t)jobs.push(anilist(`query($s:String){Page(perPage:8){media(search:$s,type:${t.toUpperCase()},isAdult:false){${FIELDS}}}}`,{s:q}).then(d=>d.Page.media.map(x=>({type:t,title:x.title.english||x.title.romaji,year:x.startDate?.year||0,creator:(t==='anime'?x.studios?.nodes[0]?.name:x.staff?.nodes[0]?.name.full)||'',genres:(x.genres||[]).slice(0,3),al:x.id,img:x.coverImage?.large||'',color:x.coverImage?.color||'',total:x.volumes||0}))));
   if(!ui.type||ui.type==='movie')jobs.push(wiki(q+' film',8).then(l=>l.map(x=>({type:'movie',title:x.title.replace(/ \([^)]*film[^)]*\)$/i,''),year:+(x.description.match(/\b(18|19|20)\d\d\b/)||[0])[0],creator:(x.description.match(/ by (.+)$/)||[])[1]||'',genres:[],img:x.thumbnail?.source||''}))));
   const res=await Promise.allSettled(jobs);
+  if(ui.type!==type){ui.busy=false;render();return}
   ui.online=res.flatMap(r=>r.value||[]);ui.busy=false;
   render();
   const failed=res.filter(r=>r.status==='rejected').length;
@@ -144,15 +163,15 @@ function entries(filter,max){
 let installEvent=null;
 const views={
 catalog(){
-  const genres=[...new Set([...all().values()].flatMap(i=>i.genres))].sort();
+  const genres=[...new Set([...all().values()].filter(i=>i.type===ui.type).flatMap(i=>i.genres))].sort();
   return `<div class="row" style="margin-top:18px"><input id="q" type="search" placeholder="Search title, creator or character" aria-label="Search" value="${esc(ui.q)}" style="flex:1;min-width:200px"><button class="primary" data-act="online" ${ui.busy?'disabled':''}>Search the internet</button></div>
-  <div class="row" style="margin:12px 0">${chip('type','',ui.type,'Everything')}${Object.keys(TYPES).map(t=>chip('type',t,ui.type,TYPES[t][0])).join('')}
+  <div class="row" style="margin:12px 0">
   <select id="genre" aria-label="Genre"><option value="">All genres</option>${genres.map(g=>`<option ${g===ui.genre?'selected':''}>${esc(g)}</option>`).join('')}</select>
   <select id="sort" aria-label="Sort">${Object.entries({az:'A to Z',new:'Newest',old:'Oldest'}).map(([k,v])=>`<option value="${k}" ${k===ui.sort?'selected':''}>${v}</option>`).join('')}</select></div>
   <p class="note" id="onmsg" role="status"></p>
   ${ui.online.length?`<h2>From the internet</h2><div class="grid">${ui.online.map((x,n)=>`<button class="card ${x.type}" data-add="${n}"><div class="poster" style="--h:${hash(x.title)%360};--x:0%">${safeImg(x.img)?`<img alt="" src="${esc(x.img)}">`:''}<b>${esc(x.title)}</b></div><div class="meta"><span class="tag">${TYPES[x.type][0]} · add</span><span>${esc(x.year||'')}</span></div></button>`).join('')}</div><h2>In your catalog</h2>`:''}
   <div id="results">${results()}</div>
-  <h2>Add by hand</h2><form id="add" class="row"><input name="title" required placeholder="Title" aria-label="Title"><select name="type" aria-label="Type">${Object.keys(TYPES).map(t=>`<option value="${t}">${TYPES[t][0]}</option>`).join('')}</select><button>Add title</button></form>`;
+  <h2>Add by hand</h2><form id="add" class="row"><input name="title" required placeholder="Title" aria-label="Title"><input type="hidden" name="type" value="${ui.type}"><button>Add title</button></form>`;
 },
 books(){
   const m=all(),mine=rows('books').map(([k,b])=>({k,b,it:m.get(k)||{key:k,type:'manga',title:String(b.title)}})).sort((a,b)=>a.it.title.localeCompare(b.it.title));
@@ -162,7 +181,7 @@ books(){
   return `<h2>Manga bookshelf</h2><form id="addseries" class="row" style="margin-bottom:14px"><input name="t" list="mangalist" required placeholder="Series you own" aria-label="Series you own" style="flex:1;min-width:200px"><datalist id="mangalist">${[...m.values()].filter(i=>i.type==='manga').map(i=>`<option value="${esc(i.title)}">`).join('')}</datalist><button class="primary">Add to shelf</button></form>
   <div class="bookcase">${slots}</div>${mine.length?'':'<p class="note">Your shelves are empty. Add a series above, then tap the volume numbers you own.</p>'}`;
 },
-diary(){return `<h2>Journal</h2>${entries()||'<div class="empty">No entries yet.<p><button class="primary" data-view="catalog">Pick a title</button></p></div>'}`},
+diary(){return `<h2>Journal</h2>${entries()||'<div class="empty">No entries yet.<p><button class="primary" data-view="anime">Pick a title</button></p></div>'}`},
 favorites(){
   const m=all(),f=t=>rows('lib').filter(([,v])=>v.fav).map(([k])=>m.get(k)).filter(i=>i&&i.type===t),chars=rows('chars');
   return Object.keys(TYPES).map(t=>`<h2>Favorite ${t==='movie'?'movies':t}</h2>${grid(f(t),'None yet.')}`).join('')+
@@ -172,6 +191,7 @@ settings(){return `<h2>Sync between devices</h2>
   <p class="note">Your shelf is saved on this device. To share it between your computer and phone, connect a private GitHub repository. The steps are in the README. The token stays on this device.</p>
   <form id="sync" style="display:grid;gap:10px;max-width:460px"><label>Private data repository<input name="repo" required placeholder="yourname/kiroku-data" value="${esc(cfg.repo)}" autocapitalize="off"></label><label>Access token<input type="password" name="token" required value="${esc(cfg.token)}" autocomplete="off"></label><div class="row"><button class="primary">Save and sync</button><button type="button" data-act="disconnect">Disconnect</button></div></form>
   <p class="note" id="syncmsg" role="status">${esc(syncMessage)}</p>
+  <h2>Theme color</h2><div class="swatches">${Object.entries(THEMES).map(([k,[name,bg,,accent]])=>`<button class="${k===theme?'on':''}" data-theme-pick="${k}" aria-pressed="${k===theme}">${bg?`<i style="background:linear-gradient(135deg,${bg} 50%,${accent} 50%)"></i>`:'<i style="background:linear-gradient(135deg,#eeebfa 50%,#15102b 50%)"></i>'}${name}</button>`).join('')}</div>
   <h2>Backup</h2><div class="row"><button data-act="export">Download backup</button><label>Restore or import a backup<input type="file" id="imp" accept=".json,application/json"></label></div>
   <h2>Install</h2>${installEvent?'<button class="primary" data-act="install">Install as an app</button>':'<p class="note">Use your browser’s Install or Add to Home Screen option. The README has the steps.</p>'}`}
 };
@@ -181,8 +201,15 @@ function results(){
   l.sort(ui.sort==='az'?(a,b)=>a.title.localeCompare(b.title):ui.sort==='new'?(a,b)=>b.year-a.year:(a,b)=>a.year-b.year);
   return `<p class="note">${l.length} titles</p>${grid(l.slice(0,ui.limit),'Not in your catalog. Try “Search the internet”.')}${l.length>ui.limit?'<p><button data-act="more">Show more</button></p>':''}`;
 }
+for(const t in TYPES)views[t]=views.catalog;
+/* each media type is its own tab: switching clears the last tab's search */
+function enterTab(){
+  if(ui.view==='catalog')ui.view='anime';
+  if(TYPES[ui.view]&&ui.type!==ui.view){ui.type=ui.view;ui.q='';ui.genre='';ui.online=[];ui.limit=48}
+}
 function wantVisible(){const m=all();document.querySelectorAll('[data-art]').forEach(el=>{const it=m.get(el.dataset.art);if(it&&!el.querySelector('img'))want(it)})}
 function render(){
+  enterTab();
   if(!views[ui.view]&&!SECTIONS[ui.view]&&!tabs()[ui.view])ui.view='home';
   renderNav();
   $('#main').innerHTML=views[ui.view]?views[ui.view]():ui.view==='home'?homeView():SECTIONS[ui.view]?sectionView(ui.view):collectionView(ui.view);wantVisible();
@@ -276,6 +303,7 @@ async function runSync(retry=true){
 document.addEventListener('click',async ev=>{
   const b=ev.target.closest('button');if(!b)return;const d=b.dataset,a=d.act;
   if(d.view){ui.view=d.view;history.replaceState(null,'','#'+d.view);render();return}
+  if(d.themePick){setTheme(d.themePick);try{localStorage.setItem('kiroku-theme',theme)}catch(e){}render();return}
   if(d.series){if(!all().get(d.series)){return}open(d.series,{vols:true});return}
   if(d.open){open(d.open);return}
   if(d.add!==undefined){const key=addTitle(ui.online[d.add]);ui.online=[];render();open(key);return}

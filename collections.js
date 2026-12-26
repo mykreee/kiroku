@@ -1,7 +1,7 @@
 /* Everything that is not anime, manga or film: one generic "tab" of items, described by data.
    [section, label, fields, statuses, notes label, online search hint or null] */
 const SECTIONS={home:'Home',media:'Media',places:'Places',food:'Food',social:'Social',work:'Academics/Work',settings:'Settings'};
-const MEDIA_VIEWS={catalog:'Anime, manga & movies',books:'Bookshelf',games:'Games',diary:'Journal',favorites:'Favorites'};
+const MEDIA_VIEWS={anime:'Anime',manga:'Manga',movie:'Movies',books:'Bookshelf',games:'Games',diary:'Journal',favorites:'Favorites'};
 const BUILTIN={
   games:['media','Games',['Platform','Year'],['Playing','Finished','Backlog','Dropped'],'What I think of it','video game'],
   cities:['places','Cities & countries',['Country or region','When I went'],['Been there','Want to go'],'Memories',''],
@@ -103,7 +103,7 @@ async function findPicture(){
 const rid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;const d=b.dataset,a=d.cact;
-  if(d.sec){ui.istatus='';goto(d.sec==='media'?'catalog':d.sec);return}
+  if(d.sec){ui.istatus='';goto(d.sec==='media'?'anime':d.sec);return}
   if(d.view){ui.istatus='';ui.find='';render();return}
   if(d.item){openItem(d.item);return}
   if(d.istatus!==undefined){ui.istatus=d.istatus;render();return}
@@ -116,7 +116,7 @@ document.addEventListener('click',ev=>{
     $('#dlg').innerHTML=`<h2>New tab in ${esc(SECTIONS[sec])}</h2><form id="tabform" class="row" data-s="${sec}" style="margin-top:12px"><input name="n" required maxlength="30" placeholder="Concerts, plants, sneakers…" aria-label="Tab name"><button class="primary">Create tab</button><button type="button" data-act="close">Cancel</button></form>`;$('#dlg').showModal()}
   if(a==='deltab'){
     if(rows('items').some(([,x])=>x.tab===ui.view)){b.textContent='Delete the items in this tab first';return}
-    const sec=sectionOf(ui.view);save('tabs',ui.view,null);goto(sec==='media'?'catalog':sec)}
+    const sec=sectionOf(ui.view);save('tabs',ui.view,null);goto(sec==='media'?'anime':sec)}
 });
 document.addEventListener('submit',ev=>{
   const f=ev.target;ev.preventDefault();
