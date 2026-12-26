@@ -1,4 +1,4 @@
-# 記録 (Kiroku)
+# Kiroku
 
 Your own record of media, places, food, people, classes and work.
 
