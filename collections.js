@@ -1,7 +1,7 @@
 /* Everything that is not anime, manga or film: one generic "tab" of items, described by data.
    [section, label, fields, statuses, notes label, online search hint or null] */
 const SECTIONS={home:'Home',media:'Media',places:'Places',food:'Food',social:'Social',work:'Academics/Work',settings:'Settings'};
-const MEDIA_VIEWS={anime:'Anime',manga:'Manga',movie:'Movies',books:'Bookshelf',games:'Games',diary:'Journal',favorites:'Favorites'};
+const MEDIA_VIEWS={anime:'Anime',manga:'Manga',movie:'Movies',books:'Bookshelf',mylist:'My list',games:'Games',diary:'Journal',favorites:'Favorites'};
 const BUILTIN={
   games:['media','Games',['Platform','Year'],['Playing','Finished','Backlog','Dropped'],'What I think of it','video game'],
   cities:['places','Cities & countries',['Country or region','When I went'],['Been there','Want to go'],'Memories',''],

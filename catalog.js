@@ -6,6 +6,12 @@ Neon Genesis Evangelion|1995|Gainax|Mecha,Psychological|Shinji Ikari;Rei Ayanami
 Fullmetal Alchemist: Brotherhood|2009|Bones|Adventure,Fantasy|Edward Elric;Alphonse Elric;Roy Mustang;Winry Rockbell;Riza Hawkeye
 Fullmetal Alchemist|2003|Bones|Adventure,Fantasy|Edward Elric;Alphonse Elric
 Attack on Titan|2013|Wit Studio, MAPPA|Action,Drama|Eren Yeager;Mikasa Ackerman;Armin Arlert;Levi;Hange Zoe
+Attack on Titan Season 2|2017|Wit Studio, MAPPA|Action,Drama|Eren Yeager;Mikasa Ackerman;Armin Arlert;Levi;Hange Zoe
+Attack on Titan Season 3|2018|Wit Studio, MAPPA|Action,Drama|Eren Yeager;Mikasa Ackerman;Armin Arlert;Levi;Hange Zoe
+Attack on Titan Season 3 Part 2|2019|Wit Studio, MAPPA|Action,Drama|Eren Yeager;Mikasa Ackerman;Armin Arlert;Levi;Hange Zoe
+Attack on Titan Final Season|2020|Wit Studio, MAPPA|Action,Drama|Eren Yeager;Mikasa Ackerman;Armin Arlert;Levi;Hange Zoe
+Attack on Titan Final Season Part 2|2022|Wit Studio, MAPPA|Action,Drama|Eren Yeager;Mikasa Ackerman;Armin Arlert;Levi;Hange Zoe
+Attack on Titan Final Season The Final Chapters|2023|Wit Studio, MAPPA|Action,Drama|Eren Yeager;Mikasa Ackerman;Armin Arlert;Levi;Hange Zoe
 Death Note|2006|Madhouse|Thriller,Supernatural|Light Yagami;L;Misa Amane;Ryuk;Near
 Steins;Gate|2011|White Fox|Sci-Fi,Thriller|Rintaro Okabe;Kurisu Makise;Mayuri Shiina
 Hunter x Hunter|2011|Madhouse|Adventure,Action|Gon Freecss;Killua Zoldyck;Kurapika;Leorio;Hisoka
@@ -14,42 +20,83 @@ Naruto: Shippuden|2007|Pierrot|Action,Adventure|Naruto Uzumaki;Sasuke Uchiha;Jir
 One Piece|1999|Toei Animation|Adventure,Comedy|Monkey D. Luffy;Roronoa Zoro;Nami;Sanji;Nico Robin;Tony Tony Chopper
 Bleach|2004|Pierrot|Action,Supernatural|Ichigo Kurosaki;Rukia Kuchiki;Sosuke Aizen;Byakuya Kuchiki
 Bleach: Thousand-Year Blood War|2022|Pierrot|Action,Supernatural|Ichigo Kurosaki;Uryu Ishida;Yhwach
+Bleach: Thousand-Year Blood War The Separation|2023|Pierrot|Action,Supernatural|Ichigo Kurosaki;Uryu Ishida;Yhwach
+Bleach: Thousand-Year Blood War The Conflict|2024|Pierrot|Action,Supernatural|Ichigo Kurosaki;Uryu Ishida;Yhwach
+Bleach: Thousand-Year Blood War The Calamity|2026|Pierrot|Action,Supernatural|Ichigo Kurosaki;Uryu Ishida;Yhwach
 Dragon Ball|1986|Toei Animation|Action,Adventure|Goku;Bulma;Krillin
 Dragon Ball Z|1989|Toei Animation|Action|Goku;Vegeta;Gohan;Piccolo;Frieza
 Demon Slayer|2019|ufotable|Action,Supernatural|Tanjiro Kamado;Nezuko Kamado;Zenitsu Agatsuma;Inosuke Hashibira;Kyojuro Rengoku
+Demon Slayer Mugen Train Arc|2021|ufotable|Action,Supernatural|Tanjiro Kamado;Nezuko Kamado;Zenitsu Agatsuma;Inosuke Hashibira;Kyojuro Rengoku
+Demon Slayer Entertainment District Arc|2021|ufotable|Action,Supernatural|Tanjiro Kamado;Nezuko Kamado;Zenitsu Agatsuma;Inosuke Hashibira;Kyojuro Rengoku
+Demon Slayer Swordsmith Village Arc|2023|ufotable|Action,Supernatural|Tanjiro Kamado;Nezuko Kamado;Zenitsu Agatsuma;Inosuke Hashibira;Kyojuro Rengoku
+Demon Slayer Hashira Training Arc|2024|ufotable|Action,Supernatural|Tanjiro Kamado;Nezuko Kamado;Zenitsu Agatsuma;Inosuke Hashibira;Kyojuro Rengoku
 Jujutsu Kaisen|2020|MAPPA|Action,Supernatural|Yuji Itadori;Megumi Fushiguro;Nobara Kugisaki;Satoru Gojo;Ryomen Sukuna;Suguru Geto
+Jujutsu Kaisen Season 2|2023|MAPPA|Action,Supernatural|Yuji Itadori;Megumi Fushiguro;Nobara Kugisaki;Satoru Gojo;Ryomen Sukuna;Suguru Geto
+Jujutsu Kaisen Season 3 The Culling Game|2026|MAPPA|Action,Supernatural|Yuji Itadori;Megumi Fushiguro;Nobara Kugisaki;Satoru Gojo;Ryomen Sukuna;Suguru Geto
 My Hero Academia|2016|Bones|Action,School|Izuku Midoriya;Katsuki Bakugo;Shoto Todoroki;Ochaco Uraraka;All Might
+My Hero Academia Season 2|2017|Bones|Action,School|Izuku Midoriya;Katsuki Bakugo;Shoto Todoroki;Ochaco Uraraka;All Might
+My Hero Academia Season 3|2018|Bones|Action,School|Izuku Midoriya;Katsuki Bakugo;Shoto Todoroki;Ochaco Uraraka;All Might
+My Hero Academia Season 4|2019|Bones|Action,School|Izuku Midoriya;Katsuki Bakugo;Shoto Todoroki;Ochaco Uraraka;All Might
+My Hero Academia Season 5|2021|Bones|Action,School|Izuku Midoriya;Katsuki Bakugo;Shoto Todoroki;Ochaco Uraraka;All Might
+My Hero Academia Season 6|2022|Bones|Action,School|Izuku Midoriya;Katsuki Bakugo;Shoto Todoroki;Ochaco Uraraka;All Might
+My Hero Academia Season 7|2024|Bones|Action,School|Izuku Midoriya;Katsuki Bakugo;Shoto Todoroki;Ochaco Uraraka;All Might
+My Hero Academia Final Season|2025|Bones|Action,School|Izuku Midoriya;Katsuki Bakugo;Shoto Todoroki;Ochaco Uraraka;All Might
 Chainsaw Man|2022|MAPPA|Action,Horror|Denji;Power;Makima;Aki Hayakawa;Pochita
 Frieren: Beyond Journey's End|2023|Madhouse|Fantasy,Drama|Frieren;Fern;Stark;Himmel
+Frieren: Beyond Journey's End Season 2|2026|Madhouse|Fantasy,Drama|Frieren;Fern;Stark;Himmel
 Spy x Family|2022|Wit, CloverWorks|Comedy,Action|Anya Forger;Loid Forger;Yor Forger;Bond
+Spy x Family Part 2|2022|Wit, CloverWorks|Comedy,Action|Anya Forger;Loid Forger;Yor Forger;Bond
+Spy x Family Season 2|2023|Wit, CloverWorks|Comedy,Action|Anya Forger;Loid Forger;Yor Forger;Bond
+Spy x Family Season 3|2025|Wit, CloverWorks|Comedy,Action|Anya Forger;Loid Forger;Yor Forger;Bond
 Oshi no Ko|2023|Doga Kobo|Drama,Mystery|Ai Hoshino;Aqua;Ruby;Kana Arima
+Oshi no Ko Season 2|2024|Doga Kobo|Drama,Mystery|Ai Hoshino;Aqua;Ruby;Kana Arima
+Oshi no Ko Season 3|2026|Doga Kobo|Drama,Mystery|Ai Hoshino;Aqua;Ruby;Kana Arima
 Bocchi the Rock!|2022|CloverWorks|Music,Comedy|Hitori Gotoh;Nijika Ijichi;Ryo Yamada;Ikuyo Kita
 K-On!|2009|Kyoto Animation|Music,Slice of Life|Yui Hirasawa;Mio Akiyama;Ritsu Tainaka;Tsumugi Kotobuki;Azusa Nakano
+K-On! Season 2|2010|Kyoto Animation|Music,Slice of Life|Yui Hirasawa;Mio Akiyama;Ritsu Tainaka;Tsumugi Kotobuki;Azusa Nakano
 The Melancholy of Haruhi Suzumiya|2006|Kyoto Animation|Comedy,Sci-Fi|Haruhi Suzumiya;Kyon;Yuki Nagato;Mikuru Asahina
 Clannad|2007|Kyoto Animation|Romance,Drama|Tomoya Okazaki;Nagisa Furukawa
 Clannad: After Story|2008|Kyoto Animation|Romance,Drama|Tomoya Okazaki;Nagisa Furukawa;Ushio Okazaki
 Violet Evergarden|2018|Kyoto Animation|Drama|Violet Evergarden;Gilbert Bougainvillea
 Hibike! Euphonium|2015|Kyoto Animation|Music,Drama|Kumiko Oumae;Reina Kousaka
+Hibike! Euphonium Season 2|2016|Kyoto Animation|Music,Drama|Kumiko Oumae;Reina Kousaka
+Hibike! Euphonium Season 3|2024|Kyoto Animation|Music,Drama|Kumiko Oumae;Reina Kousaka
 Toradora!|2008|J.C.Staff|Romance,Comedy|Taiga Aisaka;Ryuji Takasu;Minori Kushieda
 Your Lie in April|2014|A-1 Pictures|Music,Romance|Kosei Arima;Kaori Miyazono
 Anohana|2011|A-1 Pictures|Drama,Supernatural|Menma;Jinta Yadomi
 Kaguya-sama: Love Is War|2019|A-1 Pictures|Comedy,Romance|Kaguya Shinomiya;Miyuki Shirogane;Chika Fujiwara;Yu Ishigami
+Kaguya-sama: Love Is War Season 2|2020|A-1 Pictures|Comedy,Romance|Kaguya Shinomiya;Miyuki Shirogane;Chika Fujiwara;Yu Ishigami
+Kaguya-sama: Love Is War Ultra Romantic|2022|A-1 Pictures|Comedy,Romance|Kaguya Shinomiya;Miyuki Shirogane;Chika Fujiwara;Yu Ishigami
 Horimiya|2021|CloverWorks|Romance,School|Kyoko Hori;Izumi Miyamura
 Fruits Basket|2019|TMS|Romance,Drama|Tohru Honda;Kyo Sohma;Yuki Sohma
+Fruits Basket Season 2|2020|TMS|Romance,Drama|Tohru Honda;Kyo Sohma;Yuki Sohma
+Fruits Basket The Final|2021|TMS|Romance,Drama|Tohru Honda;Kyo Sohma;Yuki Sohma
 Ouran High School Host Club|2006|Bones|Comedy,Romance|Haruhi Fujioka;Tamaki Suoh;Kyoya Ootori
 Nana|2006|Madhouse|Drama,Music|Nana Osaki;Nana Komatsu
 Monster|2004|Madhouse|Thriller,Mystery|Kenzo Tenma;Johan Liebert;Nina Fortner
 Vinland Saga|2019|Wit, MAPPA|Historical,Action|Thorfinn;Askeladd;Canute
+Vinland Saga Season 2|2023|Wit, MAPPA|Historical,Action|Thorfinn;Askeladd;Canute
 Berserk|1997|OLM|Dark Fantasy|Guts;Griffith;Casca
 Mob Psycho 100|2016|Bones|Action,Comedy|Shigeo Kageyama;Arataka Reigen;Dimple
+Mob Psycho 100 II|2019|Bones|Action,Comedy|Shigeo Kageyama;Arataka Reigen;Dimple
+Mob Psycho 100 III|2022|Bones|Action,Comedy|Shigeo Kageyama;Arataka Reigen;Dimple
 One-Punch Man|2015|Madhouse|Action,Comedy|Saitama;Genos;Tatsumaki
+One-Punch Man Season 2|2019|Madhouse|Action,Comedy|Saitama;Genos;Tatsumaki
+One-Punch Man Season 3|2025|Madhouse|Action,Comedy|Saitama;Genos;Tatsumaki
 Haikyu!!|2014|Production I.G|Sports|Shoyo Hinata;Tobio Kageyama;Kei Tsukishima;Yu Nishinoya
+Haikyu!! Season 2|2015|Production I.G|Sports|Shoyo Hinata;Tobio Kageyama;Kei Tsukishima;Yu Nishinoya
+Haikyu!! Season 3|2016|Production I.G|Sports|Shoyo Hinata;Tobio Kageyama;Kei Tsukishima;Yu Nishinoya
+Haikyu!! To the Top|2020|Production I.G|Sports|Shoyo Hinata;Tobio Kageyama;Kei Tsukishima;Yu Nishinoya
 Kuroko's Basketball|2012|Production I.G|Sports|Tetsuya Kuroko;Taiga Kagami
+Kuroko's Basketball Season 2|2013|Production I.G|Sports|Tetsuya Kuroko;Taiga Kagami
+Kuroko's Basketball Season 3|2015|Production I.G|Sports|Tetsuya Kuroko;Taiga Kagami
 Slam Dunk|1993|Toei Animation|Sports|Hanamichi Sakuragi;Kaede Rukawa
 Blue Lock|2022|8bit|Sports|Yoichi Isagi;Meguru Bachira
+Blue Lock Season 2|2024|8bit|Sports|Yoichi Isagi;Meguru Bachira
 Yuri!!! on Ice|2016|MAPPA|Sports|Yuri Katsuki;Victor Nikiforov
 Ping Pong the Animation|2014|Science SARU, Tatsunoko|Sports,Drama|Peco;Smile
 Code Geass|2006|Sunrise|Mecha,Thriller|Lelouch Lamperouge;C.C.;Suzaku Kururugi
+Code Geass R2|2008|Sunrise|Mecha,Thriller|Lelouch Lamperouge;C.C.;Suzaku Kururugi
 Mobile Suit Gundam|1979|Sunrise|Mecha|Amuro Ray;Char Aznable
 Mobile Suit Gundam: The Witch from Mercury|2022|Sunrise|Mecha|Suletta Mercury;Miorine Rembran
 Gurren Lagann|2007|Gainax|Mecha,Action|Simon;Kamina;Yoko Littner
@@ -59,37 +106,73 @@ FLCL|2000|Gainax, Production I.G|Coming of Age|Naota;Haruko
 Serial Experiments Lain|1998|Triangle Staff|Psychological,Sci-Fi|Lain Iwakura
 Ergo Proxy|2006|Manglobe|Sci-Fi,Mystery|Re-l Mayer;Vincent Law
 Psycho-Pass|2012|Production I.G|Sci-Fi,Crime|Akane Tsunemori;Shinya Kogami
+Psycho-Pass Season 2|2014|Production I.G|Sci-Fi,Crime|Akane Tsunemori;Shinya Kogami
+Psycho-Pass Season 3|2019|Production I.G|Sci-Fi,Crime|Akane Tsunemori;Shinya Kogami
 Ghost in the Shell: Stand Alone Complex|2002|Production I.G|Sci-Fi,Crime|Motoko Kusanagi;Batou
 Samurai Champloo|2004|Manglobe|Action,Historical|Mugen;Jin;Fuu
 Trigun|1998|Madhouse|Action,Sci-Fi|Vash the Stampede;Nicholas D. Wolfwood
 Black Lagoon|2006|Madhouse|Action,Crime|Revy;Rock
 Baccano!|2007|Brain's Base|Action,Mystery|
 Durarara!!|2010|Brain's Base|Urban,Mystery|Mikado Ryugamine;Celty Sturluson;Izaya Orihara
+Durarara!! x2|2015|Brain's Base|Urban,Mystery|Mikado Ryugamine;Celty Sturluson;Izaya Orihara
 Mushishi|2005|Artland|Supernatural,Slice of Life|Ginko
 Natsume's Book of Friends|2008|Brain's Base|Supernatural,Slice of Life|Takashi Natsume;Nyanko-sensei
 March Comes In Like a Lion|2016|Shaft|Drama|Rei Kiriyama
+March Comes In Like a Lion Season 2|2017|Shaft|Drama|Rei Kiriyama
 Monogatari: Bakemonogatari|2009|Shaft|Supernatural,Mystery|Koyomi Araragi;Hitagi Senjougahara;Shinobu Oshino
 Puella Magi Madoka Magica|2011|Shaft|Magical Girl,Psychological|Madoka Kaname;Homura Akemi;Sayaka Miki;Mami Tomoe
 Sailor Moon|1992|Toei Animation|Magical Girl|Usagi Tsukino;Mamoru Chiba;Ami Mizuno;Rei Hino
 Cardcaptor Sakura|1998|Madhouse|Magical Girl|Sakura Kinomoto;Syaoran Li;Tomoyo Daidouji
 Revolutionary Girl Utena|1997|J.C.Staff|Psychological,Romance|Utena Tenjou;Anthy Himemiya
 Made in Abyss|2017|Kinema Citrus|Adventure,Dark Fantasy|Riko;Reg;Nanachi
+Made in Abyss The Golden City of the Scorching Sun|2022|Kinema Citrus|Adventure,Dark Fantasy|Riko;Reg;Nanachi
 The Promised Neverland|2019|CloverWorks|Thriller|Emma;Norman;Ray
+The Promised Neverland Season 2|2021|CloverWorks|Thriller|Emma;Norman;Ray
 Re:Zero|2016|White Fox|Isekai,Drama|Subaru Natsuki;Emilia;Rem;Ram
+Re:Zero Season 2|2020|White Fox|Isekai,Drama|Subaru Natsuki;Emilia;Rem;Ram
+Re:Zero Season 3|2024|White Fox|Isekai,Drama|Subaru Natsuki;Emilia;Rem;Ram
+Re:Zero Season 4|2026|White Fox|Isekai,Drama|Subaru Natsuki;Emilia;Rem;Ram
 KonoSuba|2016|Studio Deen|Isekai,Comedy|Kazuma;Aqua;Megumin;Darkness
+KonoSuba Season 2|2017|Studio Deen|Isekai,Comedy|Kazuma;Aqua;Megumin;Darkness
+KonoSuba Season 3|2024|Studio Deen|Isekai,Comedy|Kazuma;Aqua;Megumin;Darkness
 Mushoku Tensei|2021|Studio Bind|Isekai,Fantasy|Rudeus Greyrat;Sylphiette;Eris;Roxy
+Mushoku Tensei Part 2|2021|Studio Bind|Isekai,Fantasy|Rudeus Greyrat;Sylphiette;Eris;Roxy
+Mushoku Tensei Season 2|2023|Studio Bind|Isekai,Fantasy|Rudeus Greyrat;Sylphiette;Eris;Roxy
+Mushoku Tensei Season 3|2026|Studio Bind|Isekai,Fantasy|Rudeus Greyrat;Sylphiette;Eris;Roxy
 That Time I Got Reincarnated as a Slime|2018|8bit|Isekai,Fantasy|Rimuru Tempest
+That Time I Got Reincarnated as a Slime Season 2|2021|8bit|Isekai,Fantasy|Rimuru Tempest
+That Time I Got Reincarnated as a Slime Season 3|2024|8bit|Isekai,Fantasy|Rimuru Tempest
 No Game No Life|2014|Madhouse|Isekai,Comedy|Sora;Shiro
 Overlord|2015|Madhouse|Isekai,Dark Fantasy|Ainz Ooal Gown;Albedo
+Overlord II|2018|Madhouse|Isekai,Dark Fantasy|Ainz Ooal Gown;Albedo
+Overlord III|2018|Madhouse|Isekai,Dark Fantasy|Ainz Ooal Gown;Albedo
+Overlord IV|2022|Madhouse|Isekai,Dark Fantasy|Ainz Ooal Gown;Albedo
 Sword Art Online|2012|A-1 Pictures|Action,Sci-Fi|Kirito;Asuna
+Sword Art Online II|2014|A-1 Pictures|Action,Sci-Fi|Kirito;Asuna
+Sword Art Online Alicization|2018|A-1 Pictures|Action,Sci-Fi|Kirito;Asuna
 Delicious in Dungeon|2024|Trigger|Fantasy,Comedy|Laios;Marcille;Chilchuck;Senshi
 The Apothecary Diaries|2023|TOHO animation, OLM|Mystery,Historical|Maomao;Jinshi
+The Apothecary Diaries Season 2|2025|TOHO animation, OLM|Mystery,Historical|Maomao;Jinshi
 Dandadan|2024|Science SARU|Action,Comedy|Momo Ayase;Okarun;Turbo Granny
+Dandadan Season 2|2025|Science SARU|Action,Comedy|Momo Ayase;Okarun;Turbo Granny
 Solo Leveling|2024|A-1 Pictures|Action,Fantasy|Sung Jinwoo
+Solo Leveling Season 2 Arise from the Shadow|2025|A-1 Pictures|Action,Fantasy|Sung Jinwoo
 Kaiju No. 8|2024|Production I.G|Action,Sci-Fi|Kafka Hibino;Mina Ashiro
+Kaiju No. 8 Season 2|2025|Production I.G|Action,Sci-Fi|Kafka Hibino;Mina Ashiro
 Dr. Stone|2019|TMS|Sci-Fi,Adventure|Senku Ishigami
+Dr. Stone Stone Wars|2021|TMS|Sci-Fi,Adventure|Senku Ishigami
+Dr. Stone New World|2023|TMS|Sci-Fi,Adventure|Senku Ishigami
+Dr. Stone Science Future|2025|TMS|Sci-Fi,Adventure|Senku Ishigami
 Fire Force|2019|David Production|Action|Shinra Kusakabe
+Fire Force Season 2|2020|David Production|Action|Shinra Kusakabe
+Fire Force Season 3|2025|David Production|Action|Shinra Kusakabe
 JoJo's Bizarre Adventure|2012|David Production|Action,Adventure|Jonathan Joestar;Joseph Joestar;Jotaro Kujo;Dio Brando;Josuke Higashikata;Giorno Giovanna
+JoJo's Bizarre Adventure: Stardust Crusaders|2014|David Production|Action,Adventure|Jonathan Joestar;Joseph Joestar;Jotaro Kujo;Dio Brando;Josuke Higashikata;Giorno Giovanna
+JoJo's Bizarre Adventure: Stardust Crusaders Battle in Egypt|2015|David Production|Action,Adventure|Jonathan Joestar;Joseph Joestar;Jotaro Kujo;Dio Brando;Josuke Higashikata;Giorno Giovanna
+JoJo's Bizarre Adventure: Diamond is Unbreakable|2016|David Production|Action,Adventure|Jonathan Joestar;Joseph Joestar;Jotaro Kujo;Dio Brando;Josuke Higashikata;Giorno Giovanna
+JoJo's Bizarre Adventure: Golden Wind|2018|David Production|Action,Adventure|Jonathan Joestar;Joseph Joestar;Jotaro Kujo;Dio Brando;Josuke Higashikata;Giorno Giovanna
+JoJo's Bizarre Adventure: Stone Ocean|2021|David Production|Action,Adventure|Jonathan Joestar;Joseph Joestar;Jotaro Kujo;Dio Brando;Josuke Higashikata;Giorno Giovanna
+JoJo's Bizarre Adventure: Steel Ball Run|2026|David Production|Action,Adventure|Jonathan Joestar;Joseph Joestar;Jotaro Kujo;Dio Brando;Josuke Higashikata;Giorno Giovanna
 Yu Yu Hakusho|1992|Pierrot|Action,Supernatural|Yusuke Urameshi;Hiei;Kurama;Kazuma Kuwabara
 Inuyasha|2000|Sunrise|Adventure,Romance|Inuyasha;Kagome Higurashi;Sesshomaru
 Ranma ½|1989|Studio Deen|Comedy,Romance|Ranma Saotome;Akane Tendo
@@ -98,23 +181,30 @@ Soul Eater|2008|Bones|Action,Supernatural|Maka Albarn;Soul Eater;Death the Kid
 Black Clover|2017|Pierrot|Action,Fantasy|Asta;Yuno
 Fairy Tail|2009|A-1 Pictures|Adventure,Fantasy|Natsu Dragneel;Lucy Heartfilia;Erza Scarlet
 Assassination Classroom|2015|Lerche|Comedy,School|Koro-sensei;Nagisa Shiota;Karma Akabane
+Assassination Classroom Season 2|2016|Lerche|Comedy,School|Koro-sensei;Nagisa Shiota;Karma Akabane
 Gintama|2006|Sunrise|Comedy,Action|Gintoki Sakata;Kagura;Shinpachi Shimura
 Nichijou|2011|Kyoto Animation|Comedy|Yuuko;Mio;Mai;Nano
 Azumanga Daioh|2002|J.C.Staff|Comedy,School|Chiyo;Osaka;Sakaki
 Lucky Star|2007|Kyoto Animation|Comedy|Konata Izumi;Kagami Hiiragi
 Yuru Camp|2018|C-Station|Slice of Life|Rin Shima;Nadeshiko Kagamihara
+Yuru Camp Season 2|2021|C-Station|Slice of Life|Rin Shima;Nadeshiko Kagamihara
+Yuru Camp Season 3|2024|C-Station|Slice of Life|Rin Shima;Nadeshiko Kagamihara
 Non Non Biyori|2013|Silver Link|Slice of Life|Renge Miyauchi
 A Place Further than the Universe|2018|Madhouse|Adventure,Drama|Mari Tamaki;Shirase Kobuchizawa
 Odd Taxi|2021|OLM, P.I.C.S.|Mystery|Odokawa
 Erased|2016|A-1 Pictures|Mystery,Thriller|Satoru Fujinuma;Kayo Hinazuki
 Parasyte -the maxim-|2014|Madhouse|Horror,Sci-Fi|Shinichi Izumi;Migi
 Tokyo Ghoul|2014|Pierrot|Horror,Action|Ken Kaneki;Touka Kirishima
+Tokyo Ghoul Root A|2015|Pierrot|Horror,Action|Ken Kaneki;Touka Kirishima
+Tokyo Ghoul re|2018|Pierrot|Horror,Action|Ken Kaneki;Touka Kirishima
 Another|2012|P.A.Works|Horror,Mystery|Mei Misaki
 Dorohedoro|2020|MAPPA|Dark Fantasy|Caiman;Nikaido
 Hell's Paradise|2023|MAPPA|Action,Dark Fantasy|Gabimaru;Sagiri
+Hell's Paradise Season 2|2026|MAPPA|Action,Dark Fantasy|Gabimaru;Sagiri
 Ranking of Kings|2021|Wit Studio|Fantasy|Bojji;Kage
 Pluto|2023|Studio M2|Sci-Fi,Mystery|Gesicht;Atom
 Sakamoto Days|2025|TMS|Action,Comedy|Taro Sakamoto;Shin Asakura
+Sakamoto Days Part 2|2025|TMS|Action,Comedy|Taro Sakamoto;Shin Asakura
 The Summer Hikaru Died|2025|CygamesPictures|Horror,Drama|Yoshiki;Hikaru
 `,
 manga:`
@@ -152,7 +242,15 @@ Dragon Ball|1984|Akira Toriyama|Action,Adventure|Goku;Vegeta;Piccolo
 Dr. Slump|1980|Akira Toriyama|Comedy|Arale
 Hunter x Hunter|1998|Yoshihiro Togashi|Adventure|Gon Freecss;Killua Zoldyck;Kurapika
 Yu Yu Hakusho|1990|Yoshihiro Togashi|Action|Yusuke Urameshi;Hiei
-JoJo's Bizarre Adventure|1987|Hirohiko Araki|Action|Jotaro Kujo;Dio Brando;Johnny Joestar;Gyro Zeppeli
+JoJo's Bizarre Adventure: Phantom Blood|1987|Hirohiko Araki|Action|Jonathan Joestar;Dio Brando
+JoJo's Bizarre Adventure: Battle Tendency|1987|Hirohiko Araki|Action|Joseph Joestar;Caesar Zeppeli
+JoJo's Bizarre Adventure: Stardust Crusaders|1989|Hirohiko Araki|Action|Jotaro Kujo;Dio Brando
+JoJo's Bizarre Adventure: Diamond is Unbreakable|1992|Hirohiko Araki|Action|Josuke Higashikata
+JoJo's Bizarre Adventure: Golden Wind|1995|Hirohiko Araki|Action|Giorno Giovanna
+JoJo's Bizarre Adventure: Stone Ocean|2000|Hirohiko Araki|Action|Jolyne Cujoh
+JoJo's Bizarre Adventure: Steel Ball Run|2004|Hirohiko Araki|Action|Johnny Joestar;Gyro Zeppeli
+JoJo's Bizarre Adventure: JoJolion|2011|Hirohiko Araki|Action|Josuke Higashikata
+JoJo's Bizarre Adventure: The JOJOLands|2023|Hirohiko Araki|Action|Jodio Joestar
 Demon Slayer|2016|Koyoharu Gotouge|Action|Tanjiro Kamado;Nezuko Kamado
 Jujutsu Kaisen|2018|Gege Akutami|Action|Yuji Itadori;Satoru Gojo;Sukuna
 My Hero Academia|2014|Kohei Horikoshi|Action|Izuku Midoriya;Katsuki Bakugo

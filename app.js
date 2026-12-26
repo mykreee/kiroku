@@ -115,7 +115,7 @@ async function searchOnline(){
   const q=ui.q.trim();if(!q){$('#onmsg').textContent='Type a title in the search box first.';return}
   const type=ui.type;ui.busy=true;ui.online=[];$('#onmsg').textContent='Searching the internet…';
   const jobs=[];
-  for(const t of ['anime','manga'])if(!ui.type||ui.type===t)jobs.push(anilist(`query($s:String){Page(perPage:8){media(search:$s,type:${t.toUpperCase()},isAdult:false){${FIELDS}}}}`,{s:q}).then(d=>d.Page.media.map(x=>({type:t,title:x.title.english||x.title.romaji,year:x.startDate?.year||0,creator:(t==='anime'?x.studios?.nodes[0]?.name:x.staff?.nodes[0]?.name.full)||'',genres:(x.genres||[]).slice(0,3),al:x.id,img:x.coverImage?.large||'',color:x.coverImage?.color||'',total:x.volumes||0}))));
+  for(const t of ['anime','manga'])if(!ui.type||ui.type===t)jobs.push(anilist(`query($s:String){Page(perPage:20){media(search:$s,type:${t.toUpperCase()},isAdult:false){${FIELDS}}}}`,{s:q}).then(d=>d.Page.media.map(x=>({type:t,title:x.title.english||x.title.romaji,year:x.startDate?.year||0,creator:(t==='anime'?x.studios?.nodes[0]?.name:x.staff?.nodes[0]?.name.full)||'',genres:(x.genres||[]).slice(0,3),al:x.id,img:x.coverImage?.large||'',color:x.coverImage?.color||'',total:x.volumes||0}))));
   if(!ui.type||ui.type==='movie')jobs.push(wiki(q+' film',8).then(l=>l.map(x=>({type:'movie',title:x.title.replace(/ \([^)]*film[^)]*\)$/i,''),year:+(x.description.match(/\b(18|19|20)\d\d\b/)||[0])[0],creator:(x.description.match(/ by (.+)$/)||[])[1]||'',genres:[],img:x.thumbnail?.source||''}))));
   const res=await Promise.allSettled(jobs);
   if(ui.type!==type){ui.busy=false;render();return}
@@ -138,9 +138,9 @@ async function enrich(key){
   extra[key]={chars:[]};
   try{
     const by=it.al?'$v:Int':'$v:String',arg=it.al?'id:$v':`search:$v,type:${it.type.toUpperCase()}`;
-    const d=await anilist(`query(${by}){Media(${arg}){bannerImage volumes coverImage{large color} characters(sort:[ROLE,RELEVANCE],perPage:16){nodes{name{full} image{medium}}}}}`,{v:it.al||it.title});
+    const d=await anilist(`query(${by}){Media(${arg}){bannerImage volumes coverImage{large color} relations{edges{relationType node{id type title{english romaji} startDate{year} coverImage{large color} volumes}}} characters(sort:[ROLE,RELEVANCE],perPage:16){nodes{name{full} image{medium}}}}}`,{v:it.al||it.title});
     const x=d.Media;
-    extra[key]={banner:x.bannerImage,total:x.volumes||0,chars:x.characters.nodes.map(c=>({name:c.name.full,img:c.image?.medium}))};
+    extra[key]={banner:x.bannerImage,total:x.volumes||0,related:(x.relations?.edges||[]).filter(r=>['PREQUEL','SEQUEL','PARENT','SIDE_STORY','SPIN_OFF','ALTERNATIVE'].includes(r.relationType)&&r.node.type===it.type.toUpperCase()).map(({relationType,node:n})=>({rel:relationType.toLowerCase().replace('_',' '),type:it.type,title:n.title.english||n.title.romaji,year:n.startDate?.year||0,creator:it.creator||'',genres:it.genres,al:n.id,img:n.coverImage?.large||'',color:n.coverImage?.color||'',total:n.volumes||0})),chars:x.characters.nodes.map(c=>({name:c.name.full,img:c.image?.medium}))};
     images[key]={img:x.coverImage?.large||'',color:x.coverImage?.color||''};store('nightshelf-img',images);
     if(ui.open===key&&$('#dlg').open&&!ui.vols)refreshSheet();
   }catch(e){delete extra[key]}
@@ -177,7 +177,7 @@ books(){
   const m=all(),mine=rows('books').map(([k,b])=>({k,b,it:m.get(k)||{key:k,type:'manga',title:String(b.title)}})).sort((a,b)=>a.it.title.localeCompare(b.it.title));
   const slots=mine.map(({k,b,it})=>{const src=art(it),c=colorOf(it);
     return `<div class="slot"><button class="cover" style="--s:${c}" data-series="${esc(k)}" data-art="${esc(k)}" aria-label="${esc(it.title)}, manage volumes">${src?`<img alt="" src="${esc(src)}">`:esc(it.title)}</button></div>`+
-    [...(b.owned||[])].map(Number).sort((a,z)=>a-z).map(v=>`<div class="slot"><button class="spine" style="--s:${c}" data-series="${esc(k)}" aria-label="${esc(it.title)} volume ${v}"><span>${esc(it.title)}</span><strong>${v}</strong></button></div>`).join('')}).join('');
+    [...(b.owned||[])].map(Number).sort((a,z)=>a-z).map(v=>{const pic=safeImg(b.spines?.[v]);return `<div class="slot"><button class="spine${pic?' real':''}" style="--s:${c}" data-series="${esc(k)}" aria-label="${esc(it.title)} volume ${v}">${pic?`<img alt="" src="${esc(pic)}">`:`<span>${esc(it.title)}</span><strong>${v}</strong>`}</button></div>`}).join('')}).join('');
   return `<h2>Manga bookshelf</h2><form id="addseries" class="row" style="margin-bottom:14px"><input name="t" list="mangalist" required placeholder="Series you own" aria-label="Series you own" style="flex:1;min-width:200px"><datalist id="mangalist">${[...m.values()].filter(i=>i.type==='manga').map(i=>`<option value="${esc(i.title)}">`).join('')}</datalist><button class="primary">Add to shelf</button></form>
   <div class="bookcase">${slots}</div>${mine.length?'':'<p class="note">Your shelves are empty. Add a series above, then tap the volume numbers you own.</p>'}`;
 },
@@ -198,7 +198,7 @@ settings(){return `<h2>Sync between devices</h2>
 function results(){
   const q=ui.q.trim().toLowerCase();
   const l=[...all().values()].filter(i=>(!ui.type||i.type===ui.type)&&(!ui.genre||i.genres.includes(ui.genre))&&(!q||[i.title,i.creator,...i.chars].join(' ').toLowerCase().includes(q)));
-  l.sort(ui.sort==='az'?(a,b)=>a.title.localeCompare(b.title):ui.sort==='new'?(a,b)=>b.year-a.year:(a,b)=>a.year-b.year);
+  l.sort(ui.sort==='az'?(a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true}):ui.sort==='new'?(a,b)=>b.year-a.year:(a,b)=>a.year-b.year);
   return `<p class="note">${l.length} titles</p>${grid(l.slice(0,ui.limit),'Not in your catalog. Try “Search the internet”.')}${l.length>ui.limit?'<p><button data-act="more">Show more</button></p>':''}`;
 }
 for(const t in TYPES)views[t]=views.catalog;
@@ -229,7 +229,9 @@ function sheet(){
   <label>Status<select id="st"><option value="">Not set</option>${Object.entries(statusNames(it.type)).map(([k,v])=>`<option value="${k}" ${u.status===k?'selected':''}>${v}</option>`).join('')}</select></label><label>My rating${rate('rt',u.rating)}</label>
   ${it.type==='manga'?`<button data-series="${esc(it.key)}">📚 Volumes I own (${rec('books',it.key)?.owned?.length||0})</button>`:''}</div>
   <label style="margin-top:12px">Use your own cover<input type="file" id="cover" accept="image/*"></label></div></div>
+  ${x.related?.length?`<h3>Seasons, parts &amp; related</h3><p class="note">Each one gets its own rating and journal.</p><div class="row">${x.related.map((r,n)=>`<button data-rel="${n}">${esc(r.title)} <span class="note">${esc(r.rel)} ${esc(r.year||'')}</span></button>`).join('')}</div>`:''}
   <h3>My overall review</h3><textarea id="rv" aria-label="Overall review">${esc(u.review)}</textarea><button data-act="review">Save review</button> <span class="note" id="rvmsg"></span>
+  ${detailsHTML(it)}
   <h3>Characters</h3><div class="chars">${[...names].map(([k,n])=>{const on=rec('chars',keyOf('c',it.key+n)),img=safeImg(pics.get(k)?.img);return `<button class="${on?'on':''}" data-char="${esc(n)}" aria-pressed="${!!on}">${img?`<img alt="" src="${esc(img)}">`:''}<span>${on?'♥':'♡'} ${esc(n)}</span></button>`}).join('')}</div>
   <form id="addchar" class="row" style="margin-top:8px"><input name="n" id="charName" required placeholder="Add a character" aria-label="Character name"><button>Add as favorite</button></form>
   <h3>${e?'Edit entry':'New diary entry'}</h3>
@@ -244,6 +246,11 @@ function volumeSheet(it){
   <p class="note">Tap the volumes you own. You have ${owned.size} of ${total}.</p>
   <form id="range" class="row"><label>From volume<input name="a" type="number" min="1" max="300" required style="width:110px"></label><label>To volume<input name="z" type="number" min="1" max="300" required style="width:110px"></label><button>Add range</button><label>Volumes in the series<input id="total" type="number" min="1" max="300" value="${total}" style="width:110px"></label></form>
   <div class="vols">${Array.from({length:total},(_,i)=>i+1).map(v=>`<button class="${owned.has(v)?'on':''}" data-vol="${v}" aria-pressed="${owned.has(v)}">${v}</button>`).join('')}</div>
+  <h3>Show your real spines</h3>
+  <p class="note">Line the volumes up in order, take one straight-on photo, and crop it tightly to just the spines. Say which volumes are in it and it gets sliced into one spine each.</p>
+  <form id="spines" class="row"><label>First volume<input name="a" type="number" min="1" max="300" required style="width:110px"></label><label>Last volume<input name="z" type="number" min="1" max="300" required style="width:110px"></label><label>Cropped photo<input name="f" type="file" accept="image/*" required></label><button class="primary">Put on shelf</button></form>
+  <p class="note" id="spinemsg" role="status"></p>
+  ${Object.keys(b.spines||{}).length?'<p><button data-act="nospines">Remove spine photos</button></p>':''}
   <p><button data-act="unshelve">Remove this series from the shelf</button></p>`;
 }
 function setBook(key,ch){
@@ -304,6 +311,7 @@ document.addEventListener('click',async ev=>{
   const b=ev.target.closest('button');if(!b)return;const d=b.dataset,a=d.act;
   if(d.view){ui.view=d.view;history.replaceState(null,'','#'+d.view);render();return}
   if(d.themePick){setTheme(d.themePick);try{localStorage.setItem('kiroku-theme',theme)}catch(e){}render();return}
+  if(d.rel!==undefined){const r=extra[ui.open]?.related?.[d.rel];if(r){const key=addTitle(r);render();open(key)}return}
   if(d.series){if(!all().get(d.series)){return}open(d.series,{vols:true});return}
   if(d.open){open(d.open);return}
   if(d.add!==undefined){const key=addTitle(ui.online[d.add]);ui.online=[];render();open(key);return}
@@ -320,6 +328,7 @@ document.addEventListener('click',async ev=>{
   if(a==='online')searchOnline();
   if(a==='fav'){patch(ui.open,{fav:!rec('lib',ui.open)?.fav});refreshSheet();render()}
   if(a==='review'){patch(ui.open,{review:$('#rv').value});$('#rvmsg').textContent='Saved';render()}
+  if(a==='nospines'){setBook(ui.open,{spines:{}});refreshSheet();render()}
   if(a==='unshelve'){if(!d.sure){d.sure=1;b.textContent='Press again to remove';return}save('books',ui.open,null);$('#dlg').close();render()}
   if(a==='disconnect'){cfg={};store('nightshelf-sync',cfg);syncMessage='Disconnected. Your shelf is still on this device.';render()}
   if(a==='install'&&installEvent){installEvent.prompt();installEvent=null;render()}
@@ -330,6 +339,10 @@ document.addEventListener('submit',ev=>{
   if(f.id==='add'){const t=el.title.value.trim();if(!t)return;const key=addTitle({type:el.type.value,title:t});render();open(key)}
   if(f.id==='addseries'){const t=el.t.value.trim();if(!t)return;const key=addTitle({type:'manga',title:t});if(!rec('books',key))setBook(key,{});render();open(key,{vols:true})}
   if(f.id==='range'){let a=+el.a.value,z=+el.z.value;if(a>z)[a,z]=[z,a];const owned=new Set((rec('books',ui.open)?.owned||[]).map(Number));for(let v=Math.max(1,a);v<=Math.min(300,z);v++)owned.add(v);setBook(ui.open,{owned:[...owned]});refreshSheet();render()}
+  if(f.id==='spines'){const key=ui.open,first=+el.a.value,last=+el.z.value,n=last-first+1;
+    if(n<1||n>60){$('#spinemsg').textContent='Choose 1 to 60 volumes, first to last.';return}
+    slice(el.f.files[0],n).then(cuts=>{if(ui.open!==key||!ui.vols)return;const b=rec('books',key),spines={...(b?.spines||{})},owned=new Set((b?.owned||[]).map(Number));
+      cuts.forEach((c,i)=>{spines[first+i]=c;owned.add(first+i)});setBook(key,{spines,owned:[...owned]});sheet();render();$('#spinemsg').textContent=n+' spines added.'}).catch(()=>$('#spinemsg').textContent='That image could not be read.')}
   if(f.id==='sync'){cfg={repo:el.repo.value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,''),token:el.token.value.trim()};if(!/^[\w.-]+\/[\w.-]+$/.test(cfg.repo)){say('Write the repository as yourname/kiroku-data.');return}store('nightshelf-sync',cfg);sync()}
   if(f.id==='addchar'){const it=all().get(ui.open),n=el.n.value.trim().slice(0,60);if(!n)return;
     patch(it.key,{extra:[...new Set([...(rec('lib',it.key)?.extra||[]),n])]});
@@ -341,6 +354,9 @@ document.addEventListener('submit',ev=>{
 });
 document.addEventListener('input',ev=>{if(ev.target.id==='q'){ui.q=ev.target.value;ui.limit=48;$('#results').innerHTML=results();wantVisible()}});
 document.addEventListener('keydown',ev=>{if(ev.target.id==='q'&&ev.key==='Enter')searchOnline()});
+/* cut a photo of a row of books into n equal strips, left to right */
+function slice(file,n){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const w=i.width/n,h=336,out=Math.max(16,Math.min(120,Math.round(h*w/i.height)));
+  ok(Array.from({length:n},(_,k)=>{const c=document.createElement('canvas');c.width=out;c.height=h;c.getContext('2d').drawImage(i,k*w,0,w,i.height,0,0,out,h);return c.toDataURL('image/jpeg',.8)}));URL.revokeObjectURL(i.src)};i.onerror=no;i.src=URL.createObjectURL(file)})}
 function shrink(file){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,300/i.width);c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL('image/jpeg',.8))};i.onerror=no;i.src=URL.createObjectURL(file)})}
 document.addEventListener('change',async ev=>{
   const t=ev.target;
