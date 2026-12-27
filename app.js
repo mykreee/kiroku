@@ -177,7 +177,7 @@ books(){
   const m=all(),mine=rows('books').map(([k,b])=>({k,b,it:m.get(k)||{key:k,type:'manga',title:String(b.title)}})).sort((a,b)=>a.it.title.localeCompare(b.it.title));
   const slots=mine.map(({k,b,it})=>{const src=art(it),c=colorOf(it);
     return `<div class="slot"><button class="cover" style="--s:${c}" data-series="${esc(k)}" data-art="${esc(k)}" aria-label="${esc(it.title)}, manage volumes">${src?`<img alt="" src="${esc(src)}">`:esc(it.title)}</button></div>`+
-    [...(b.owned||[])].map(Number).sort((a,z)=>a-z).map(v=>{const pic=safeImg(b.spines?.[v]);return `<div class="slot"><button class="spine${pic?' real':''}" style="--s:${c}" data-series="${esc(k)}" aria-label="${esc(it.title)} volume ${v}">${pic?`<img alt="" src="${esc(pic)}">`:`<span>${esc(it.title)}</span><strong>${v}</strong>`}</button></div>`}).join('')}).join('');
+    copiesOf(b).map(({v,lang,main})=>{const pic=main?safeImg(b.spines?.[v]):'',tag=LANG[lang]?`<em>${LANG[lang]}</em>`:'';return `<div class="slot"><button class="spine${pic?' real':''}" style="--s:${c}" data-series="${esc(k)}" aria-label="${esc(it.title)} volume ${v} ${esc(lang||'')}">${tag}${pic?`<img alt="" src="${esc(pic)}">`:`<span>${esc(it.title)}</span><strong>${v}</strong>`}</button></div>`}).join('')}).join('');
   return `<h2>Manga bookshelf</h2>${spentHTML()}<form id="addseries" class="row" style="margin-bottom:14px"><input name="t" list="mangalist" required placeholder="Series you own" aria-label="Series you own" style="flex:1;min-width:200px"><datalist id="mangalist">${[...m.values()].filter(i=>i.type==='manga').map(i=>`<option value="${esc(i.title)}">`).join('')}</datalist><button class="primary">Add to shelf</button></form>
   <div class="bookcase">${slots}</div>${mine.length?'':'<p class="note">Your shelves are empty. Add a series above, then tap the volume numbers you own.</p>'}`;
 },
@@ -239,16 +239,22 @@ function sheet(){
   <textarea id="text" required placeholder="What did you think?" aria-label="Entry" style="margin:8px 0">${esc(e?.text)}</textarea><button class="primary">${e?'Save changes':'Add to diary'}</button></form>
   <div style="margin-top:16px">${entries(it.key)}</div>`;
 }
+/* every physical copy on the shelf: the main run, then extra copies and other editions */
+function copiesOf(b){return [...(b.owned||[]).map(v=>({v:Number(v),lang:b.lang,main:true})),...(b.dupes||[]).map(d=>({v:Number(d.v),lang:d.lang,main:false}))].sort((a,z)=>a.v-z.v||z.main-a.main)}
 function volumeSheet(it){
   const b=rec('books',it.key)||{owned:[]},owned=new Set(b.owned.map(Number));
   const total=Math.min(300,Math.max(Number(b.total)||rec('lib',it.key)?.total||extra[it.key]?.total||20,...owned));
   $('#dlg').innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(it.title)}</h2><button data-act="close">Close</button></div>
+  <label style="max-width:220px">Language of this set<select id="blang">${SELECTS.Language.filter(o=>o!=='Both').map(o=>`<option value="${o}" ${o===(b.lang||'')?'selected':''}>${o||'Not set'}</option>`).join('')}</select></label>
   <p class="note">Tap the volumes you own. You have ${owned.size} of ${total}.</p>
   <form id="range" class="row"><label>From volume<input name="a" type="number" min="1" max="300" required style="width:110px"></label><label>To volume<input name="z" type="number" min="1" max="300" required style="width:110px"></label><button>Add range</button><label>Volumes in the series<input id="total" type="number" min="1" max="300" value="${total}" style="width:110px"></label></form>
   <div class="vols">${Array.from({length:total},(_,i)=>i+1).map(v=>`<button class="${owned.has(v)?'on':''}" data-vol="${v}" aria-pressed="${owned.has(v)}">${v}</button>`).join('')}</div>
+  <h3>Duplicates &amp; other editions</h3><p class="note">A second copy, or the same volume in another language.</p>
+  <form id="dupe" class="row"><label>From volume<input name="a" type="number" min="1" max="300" required style="width:110px"></label><label>to (optional)<input name="z" type="number" min="1" max="300" style="width:110px"></label><label>Language<select name="lang"><option>English</option><option>Japanese</option><option>Other</option></select></label><button>Add copies</button></form>
+  <div class="row" style="margin-top:8px">${(b.dupes||[]).map((d,n)=>`<button class="small" data-undupe="${n}" aria-label="Remove extra copy of volume ${Number(d.v)}">vol. ${Number(d.v)} ${esc(d.lang)} ✕</button>`).join('')}</div>
   <h3>What I paid</h3><p class="note">Total for this series: <strong>${esc(totals((b.buys||[]).map(x=>[x.cur,x.price])))}</strong></p>
   ${(b.buys||[]).map((x,n)=>`<div class="entry manga"><div class="row"><strong>${esc(x.what)}</strong><span>${esc(money(x.cur,x.price))}</span><span class="note">${esc(x.note)}</span><input type="date" data-buydate="${n}" value="${esc(x.date)}" aria-label="Date bought"><button data-unbuy="${n}">Delete</button></div></div>`).join('')}
-  <form id="buy" class="row"><label>Bought as<select name="what"><option>Box set</option><option>Single volume</option><option>Several volumes</option><option>Used set</option><option>Other</option></select></label><label>Price<input name="price" type="number" min="0" step="any" required style="width:120px"></label><label>Currency<select name="cur">${currencyOptions()}</select></label><label>Date<input name="date" type="date"></label><label>Note<input name="note" maxlength="80" placeholder="Shop, edition…"></label><label>Includes volume<input name="a" type="number" min="1" max="300" style="width:100px"></label><label>to<input name="z" type="number" min="1" max="300" style="width:100px"></label><button class="primary">Add purchase</button></form>
+  <form id="buy" class="row"><label>Bought as<select name="what"><option>Box set</option><option>Single volume</option><option>Several volumes</option><option>Used set</option><option>Other</option></select></label><label>Language<select name="lang"><option value="">Not set</option><option>English</option><option>Japanese</option><option>Other</option></select></label><label>Price<input name="price" type="number" min="0" step="any" required style="width:120px"></label><label>Currency<select name="cur">${currencyOptions()}</select></label><label>Date<input name="date" type="date"></label><label>Note<input name="note" maxlength="80" placeholder="Shop, edition…"></label><label>Includes volume<input name="a" type="number" min="1" max="300" style="width:100px"></label><label>to<input name="z" type="number" min="1" max="300" style="width:100px"></label><button class="primary">Add purchase</button></form>
   <h3>Show your real spines</h3>
   <p class="note">Line the volumes up in order, take one straight-on photo, and crop it tightly to just the spines. Say which volumes are in it and it gets sliced into one spine each.</p>
   <form id="spines" class="row"><label>First volume<input name="a" type="number" min="1" max="300" required style="width:110px"></label><label>Last volume<input name="z" type="number" min="1" max="300" required style="width:110px"></label><label>Cropped photo<input name="f" type="file" accept="image/*" required></label><button class="primary">Put on shelf</button></form>
@@ -323,6 +329,7 @@ document.addEventListener('click',async ev=>{
   if(d.edit){const e=rec('diary',d.edit);if(e)e.key.startsWith('item-')?openItem(e.key,d.edit):open(e.key,{edit:d.edit});return}
   if(d.del){if(!d.sure){d.sure=1;b.textContent='Press again to delete';return}
     save('diary',d.del,null);if(ui.edit===d.del)ui.edit=null;render();if($('#dlg').open)ui.item?itemSheet():refreshSheet();return}
+  if(d.undupe!==undefined){const dupes=[...(rec('books',ui.open)?.dupes||[])];dupes.splice(+d.undupe,1);setBook(ui.open,{dupes});refreshSheet();render();return}
   if(d.unbuy!==undefined){if(!d.sure){d.sure=1;b.textContent='Press again to delete';return}const buys=[...(rec('books',ui.open)?.buys||[])];buys.splice(+d.unbuy,1);setBook(ui.open,{buys});refreshSheet();render();return}
   if(d.vol){const owned=new Set((rec('books',ui.open)?.owned||[]).map(Number)),v=+d.vol;owned.has(v)?owned.delete(v):owned.add(v);setBook(ui.open,{owned:[...owned]});refreshSheet();render();return}
   if(d.char!==undefined){const it=all().get(ui.open),id=keyOf('c',it.key+d.char),pic=(extra[it.key]?.chars||[]).find(c=>norm(c.name)===norm(d.char));
@@ -343,11 +350,17 @@ document.addEventListener('submit',ev=>{
   if(f.id==='add'){const t=el.title.value.trim();if(!t)return;const key=addTitle({type:el.type.value,title:t});render();open(key)}
   if(f.id==='addseries'){const t=el.t.value.trim();if(!t)return;const key=addTitle({type:'manga',title:t});if(!rec('books',key))setBook(key,{});render();open(key,{vols:true})}
   if(f.id==='range'){let a=+el.a.value,z=+el.z.value;if(a>z)[a,z]=[z,a];const owned=new Set((rec('books',ui.open)?.owned||[]).map(Number));for(let v=Math.max(1,a);v<=Math.min(300,z);v++)owned.add(v);setBook(ui.open,{owned:[...owned]});refreshSheet();render()}
+  if(f.id==='dupe'){let first=+el.a.value,last=+el.z.value||first;if(first>last)[first,last]=[last,first];
+    const dupes=[...(rec('books',ui.open)?.dupes||[])];for(let v=Math.max(1,first);v<=Math.min(300,last);v++)dupes.push({v,lang:el.lang.value});
+    setBook(ui.open,{dupes});refreshSheet();render()}
   if(f.id==='buy'){const b=rec('books',ui.open),owned=new Set((b?.owned||[]).map(Number));
     let first=+el.a.value,last=+el.z.value||first;first=first||last;if(first>last)[first,last]=[last,first];
-    if(first)for(let v=Math.max(1,first);v<=Math.min(300,last);v++)owned.add(v);
+    const other=b?.lang&&el.lang.value&&el.lang.value!==b.lang,dupes=[...(b?.dupes||[])];
+    if(first)for(let v=Math.max(1,first);v<=Math.min(300,last);v++)other?dupes.push({v,lang:el.lang.value}):owned.add(v);
+    if(other)setBook(ui.open,{dupes});
+    else if(!b?.lang&&el.lang.value)setBook(ui.open,{lang:el.lang.value});
     try{localStorage.setItem('kiroku-currency',el.cur.value)}catch(e){}
-    setBook(ui.open,{owned:[...owned],buys:[...(b?.buys||[]),{what:el.what.value,price:+el.price.value,cur:el.cur.value,date:el.date.value,note:[el.note.value.trim(),first?(first===last?'vol. '+first:'vols. '+first+'–'+last):''].filter(Boolean).join(', ')}]});refreshSheet();render()}
+    setBook(ui.open,{owned:[...owned],buys:[...(rec('books',ui.open)?.buys||[]),{lang:el.lang.value,what:el.what.value,price:+el.price.value,cur:el.cur.value,date:el.date.value,note:[el.note.value.trim(),first?(first===last?'vol. '+first:'vols. '+first+'–'+last):''].filter(Boolean).join(', ')}]});refreshSheet();render()}
   if(f.id==='spines'){const key=ui.open,first=+el.a.value,last=+el.z.value,n=last-first+1;
     if(n<1||n>60){$('#spinemsg').textContent='Choose 1 to 60 volumes, first to last.';return}
     slice(el.f.files[0],n).then(cuts=>{if(ui.open!==key||!ui.vols)return;const b=rec('books',key),spines={...(b?.spines||{})},owned=new Set((b?.owned||[]).map(Number));
@@ -372,6 +385,7 @@ document.addEventListener('change',async ev=>{
   if(t.id==='genre'||t.id==='sort'){ui[t.id]=t.value;$('#results').innerHTML=results();wantVisible()}
   if(t.id==='st'){patch(ui.open,{status:t.value});render()}
   if(t.id==='rt'){patch(ui.open,{rating:+t.value});render()}
+  if(t.id==='blang'){setBook(ui.open,{lang:t.value});refreshSheet();render()}
   if(t.id==='total'){setBook(ui.open,{total:Math.min(300,Math.max(1,+t.value||1))});refreshSheet()}
   if(t.id==='cover'&&t.files[0]){const key=ui.open;try{patch(key,{cover:await shrink(t.files[0])});refreshSheet();render()}catch(e){$('#status').textContent='That image could not be read.'}}
   if(t.id==='imp'&&t.files[0]){try{const j=JSON.parse(await t.files[0].text());if(!j.lib&&!j.diary&&!j.items)throw 0;

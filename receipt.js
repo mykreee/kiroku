@@ -3,9 +3,9 @@ let receiptSort='date';
 function bought(){
   const m=all(),out=[];
   for(const [k,b] of rows('books')){const series=m.get(k)?.title||String(b.title);
-    for(const x of b.buys||[])out.push({name:series,detail:[x.what,x.note].filter(Boolean).join(', '),series,date:x.date||'',price:+x.price||0,cur:x.cur})}
-  for(const [,x] of rows('items'))if(x.tab==='figures'&&x.status!=='Wishlist')
-    out.push({name:String(x.name),detail:x.status==='Preordered'?'Figure, preorder':'Figure',series:x.f?.['Series or character']||'No series',date:x.f?.['Date bought']||'',price:x.f?.['Price paid']?+x.f['Price paid']:null,cur:x.f?.Currency});
+    for(const x of b.buys||[])out.push({name:series,detail:[x.what,x.lang,x.note].filter(Boolean).join(', '),series,date:x.date||'',price:+x.price||0,cur:x.cur})}
+  for(const [,x] of rows('items'))if(COLLECT.includes(x.tab)&&x.status!=='Wishlist')
+    out.push({name:String(x.name),detail:[x.tab==='figures'?'Figure':x.f?.['Book type']||'Book',x.f?.['Issue or edition'],x.f?.Language,+x.f?.Copies>1?'×'+x.f.Copies:'',x.status==='Preordered'?'preorder':''].filter(Boolean).join(', '),series:x.f?.['Series or character']||'No series',date:x.f?.['Date bought']||'',price:x.f?.['Price paid']?+x.f['Price paid']:null,cur:x.f?.Currency});
   return out;
 }
 /* the receipt as a list of rows: [left, right, style] */

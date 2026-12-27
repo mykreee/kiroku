@@ -3,8 +3,12 @@
 const SECTIONS={home:'Home',media:'Media',collection:'Collection',places:'Places',food:'Food',social:'Social',work:'Academics/Work',settings:'Settings'};
 const MEDIA_VIEWS={anime:'Anime',manga:'Manga',movie:'Movies',mylist:'My list',games:'Games',diary:'Journal',favorites:'Favorites'};
 const CURRENCIES=['¥','$','€','£','₩','₱'];
+const SELECTS={Language:['','English','Japanese','Both','Other'],'Book type':['','Art book','Character book','Magazine','Light novel','Other']};
+const COLLECT=['figures','extras'];
+const LANG={English:'EN',Japanese:'JP',Other:'other'};
 const BUILTIN={
-  figures:['collection','Figures',['Series or character','Price paid','Currency','Where I bought it','Date bought'],['Owned','Preordered','Wishlist'],'Notes',''],
+  figures:['collection','Figures',['Series or character','Copies','Price paid','Currency','Where I bought it','Date bought'],['Owned','Preordered','Wishlist'],'Notes',''],
+  extras:['collection','Art books & magazines',['Book type','Series or character','Issue or edition','Language','Copies','Price paid','Currency','Where I bought it','Date bought'],['Owned','Preordered','Wishlist'],'Notes',''],
   games:['media','Games',['Platform','Year'],['Playing','Finished','Backlog','Dropped'],'What I think of it','video game'],
   cities:['places','Cities & countries',['Country or region','When I went'],['Been there','Want to go'],'Memories',''],
   spots:['places','Spots',['Where it is','Kind of place','When I went'],['Been there','Want to go'],'Memories',''],
@@ -30,11 +34,11 @@ const money=(cur,n)=>(CURRENCIES.includes(cur)?cur:'¥')+Number(n||0).toLocaleSt
 /* totals are kept apart by currency; wishlisted figures are not money spent */
 function totals(list){const t={};for(const [cur,n] of list)if(+n)t[cur||'¥']=(t[cur||'¥']||0)+ +n;return Object.entries(t).map(([c,n])=>money(c,n)).join(' + ')||'nothing yet'}
 const mangaSpend=()=>rows('books').flatMap(([,b])=>(b.buys||[]).map(x=>[x.cur,x.price]));
-const figureSpend=()=>rows('items').filter(([,x])=>x.tab==='figures'&&x.status!=='Wishlist').map(([,x])=>[x.f?.Currency,x.f?.['Price paid']]);
-const spentHTML=()=>`<p class="note">Spent on manga: <strong>${esc(totals(mangaSpend()))}</strong> · Figures: <strong>${esc(totals(figureSpend()))}</strong> · Total: <strong>${esc(totals([...mangaSpend(),...figureSpend()]))}</strong></p><p><button data-rc="show">🧾 Print receipt</button></p>`;
+const figureSpend=()=>rows('items').filter(([,x])=>COLLECT.includes(x.tab)&&x.status!=='Wishlist').map(([,x])=>[x.f?.Currency,x.f?.['Price paid']]);
+const spentHTML=()=>`<p class="note">Spent on manga: <strong>${esc(totals(mangaSpend()))}</strong> · Figures &amp; books: <strong>${esc(totals(figureSpend()))}</strong> · Total: <strong>${esc(totals([...mangaSpend(),...figureSpend()]))}</strong></p><p><button data-rc="show">🧾 Print receipt</button></p>`;
 function itemCard([id,x]){
   const t=tabs()[x.tab],src=safeImg(x.img);
-  return `<button class="card other" data-item="${esc(id)}" aria-label="${esc(x.name)}"><div class="poster" style="--h:${hash(String(x.name))%360};--x:-10%;aspect-ratio:1">${src?`<img alt="" src="${esc(src)}">`:''}${x.fav?'<span class="heart">♥</span>':''}<b>${esc(x.name)}</b></div><div class="meta"><span>${esc(x.status||t?.[1]||'')}${x.f?.['Price paid']?' · '+esc(money(x.f.Currency,x.f['Price paid'])):''}</span><span class="stars">${stars(x.rating)}</span></div></button>`;
+  return `<button class="card other" data-item="${esc(id)}" aria-label="${esc(x.name)}"><div class="poster" style="--h:${hash(String(x.name))%360};--x:-10%;aspect-ratio:1">${src?`<img alt="" src="${esc(src)}">`:''}${x.fav?'<span class="heart">♥</span>':''}<b>${esc(x.name)}</b></div><div class="meta"><span>${esc(x.status||t?.[1]||'')}${x.f?.Language?' · '+esc(x.f.Language):''}${+x.f?.Copies>1?' · ×'+esc(x.f.Copies):''}${x.f?.['Price paid']?' · '+esc(money(x.f.Currency,x.f['Price paid'])):''}</span><span class="stars">${stars(x.rating)}</span></div></button>`;
 }
 const itemGrid=(l,empty)=>l.length?`<div class="grid">${l.map(itemCard).join('')}</div>`:`<div class="empty">${empty}</div>`;
 
@@ -42,7 +46,7 @@ function collectionView(tab){
   const [,label,,statuses]=tabs()[tab],q=(ui.find||'').toLowerCase();
   const l=rows('items').filter(([,x])=>x.tab===tab&&(!ui.istatus||x.status===ui.istatus)&&JSON.stringify([x.name,x.f,x.notes]).toLowerCase().includes(q)).sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name)));
   return `<h2>${esc(label)}</h2>
-  ${tab==='figures'?spentHTML():''}
+  ${COLLECT.includes(tab)?spentHTML():''}
   <form id="iadd" class="row"><input name="n" required placeholder="Add new: type a name" aria-label="Name" style="flex:1;min-width:180px"><button class="primary">Add</button></form>
   <div class="row" style="margin:12px 0 18px"><input id="find" type="search" placeholder="Search this tab" aria-label="Search this tab" value="${esc(ui.find)}">${statuses.length?['',...statuses].map(s=>`<button class="${s===(ui.istatus||'')?'on':''}" data-istatus="${esc(s)}">${esc(s||'All')}</button>`).join(''):''}</div>
   <div id="ilist">${itemGrid(l,'Nothing here yet.')}</div>
@@ -54,7 +58,7 @@ function sectionView(sec){
 function homeView(){
   const t=tabs(),favs=rows('items').filter(([,x])=>x.fav&&t[x.tab]),m=all();
   const media=rows('lib').filter(([,v])=>v.fav).map(([k])=>m.get(k)).filter(Boolean);
-  const count=s=>s==='media'?rows('lib').length+rows('items').filter(([,x])=>t[x.tab]?.[0]==='media').length:rows('items').filter(([,x])=>t[x.tab]?.[0]===s).length+(s==='collection'?rows('books').reduce((n,[,b])=>n+(b.owned?.length||0),0):0);
+  const count=s=>s==='media'?rows('lib').length+rows('items').filter(([,x])=>t[x.tab]?.[0]==='media').length:rows('items').filter(([,x])=>t[x.tab]?.[0]===s).length+(s==='collection'?rows('books').reduce((n,[,b])=>n+(b.owned?.length||0)+(b.dupes?.length||0),0):0);
   return `<div class="tiles">${['media','collection','places','food','social','work'].map(s=>`<button data-sec="${s}"><b>${count(s)}</b>${SECTIONS[s]}</button>`).join('')}</div>
   <h2>Favorites</h2>${media.length||favs.length?`<div class="grid">${media.map(card).join('')}${favs.map(itemCard).join('')}</div>`:'<div class="empty">Press ♥ on anything and it shows up here.</div>'}
   <h2>Latest journal entries</h2>${entries(null,5)||'<div class="empty">Open anything and write about it.</div>'}`;
@@ -75,7 +79,7 @@ function itemSheet(){
   $('#dlg').innerHTML=`<div class="row" style="justify-content:space-between"><span class="note">${esc(label)}</span><button data-act="close">Close</button></div>
   ${src?`<img class="photo" alt="" src="${esc(src)}">`:''}
   <form id="isave" style="display:grid;gap:10px;margin-top:10px"><label>Name<input id="f-name" required value="${esc(x.name)}"></label>
-  <div class="row">${fields.map((f,i)=>f==='Currency'?`<label>Currency<select id="f-${i}">${currencyOptions(x.f?.[f])}</select></label>`:`<label>${esc(f)}<input id="f-${i}" ${f==='Price paid'?'type="number" min="0" step="any"':f==='Date bought'?'type="date"':''} value="${esc(x.f?.[f])}"></label>`).join('')}
+  <div class="row">${fields.map((f,i)=>SELECTS[f]?`<label>${f}<select id="f-${i}">${SELECTS[f].map(o=>`<option value="${o}" ${o===(x.f?.[f]||'')?'selected':''}>${o||'Not set'}</option>`).join('')}</select></label>`:f==='Currency'?`<label>Currency<select id="f-${i}">${currencyOptions(x.f?.[f])}</select></label>`:`<label>${esc(f)}<input id="f-${i}" ${f==='Price paid'?'type="number" min="0" step="any" placeholder="all copies together"':f==='Copies'?'type="number" min="1" step="1" placeholder="1"':f==='Date bought'?'type="date"':''} value="${esc(x.f?.[f])}"></label>`).join('')}
   ${statuses.length?`<label>Status<select id="f-status"><option value="">Not set</option>${statuses.map(s=>`<option ${s===x.status?'selected':''}>${esc(s)}</option>`).join('')}</select></label>`:''}
   <label>Rating<select id="f-rating"><option value="0">No rating</option>${[5,4.5,4,3.5,3,2.5,2,1.5,1,.5].map(r=>`<option value="${r}" ${r===x.rating?'selected':''}>${stars(r)}</option>`).join('')}</select></label></div>
   <label>${esc(noteLabel)}<textarea id="f-notes">${esc(x.notes)}</textarea></label>
