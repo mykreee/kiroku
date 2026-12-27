@@ -73,3 +73,10 @@ input[type=password]{width:100%}
 .thumb{width:38px;height:54px;flex:none;background:var(--line);border-radius:2px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}
 .what{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
 .credit{display:grid;gap:4px;margin-bottom:10px}.credit a{color:var(--anime);font-weight:700}
+.receipt{background:#fffdf7;color:#161616;font:14px/1.5 "Courier New",monospace;max-width:360px;margin:14px auto;padding:20px 18px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.receipt h2{font:bold 28px "Courier New",monospace;text-align:center;margin:0}.receipt p{text-align:center;margin:6px 0}
+.receipt hr{border:0;border-top:2px dashed #161616;margin:10px 0}
+.line{display:flex;justify-content:space-between;gap:12px}.line span:first-child{min-width:0;overflow-wrap:anywhere}.line span:last-child{text-align:right}
+.line.small{font-size:12px;margin-bottom:8px}.line.head,.line.total{font-weight:bold}.line.total{font-size:17px}.line.sub{border-top:1px dotted #161616;margin-bottom:12px}
+#print{display:none}
+@media print{body{background:#fff!important;min-height:0}body>*{display:none!important}body>#print{display:block!important}#print .receipt{box-shadow:none}.line{break-inside:avoid}}

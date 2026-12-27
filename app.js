@@ -178,7 +178,7 @@ books(){
   const slots=mine.map(({k,b,it})=>{const src=art(it),c=colorOf(it);
     return `<div class="slot"><button class="cover" style="--s:${c}" data-series="${esc(k)}" data-art="${esc(k)}" aria-label="${esc(it.title)}, manage volumes">${src?`<img alt="" src="${esc(src)}">`:esc(it.title)}</button></div>`+
     [...(b.owned||[])].map(Number).sort((a,z)=>a-z).map(v=>{const pic=safeImg(b.spines?.[v]);return `<div class="slot"><button class="spine${pic?' real':''}" style="--s:${c}" data-series="${esc(k)}" aria-label="${esc(it.title)} volume ${v}">${pic?`<img alt="" src="${esc(pic)}">`:`<span>${esc(it.title)}</span><strong>${v}</strong>`}</button></div>`}).join('')}).join('');
-  return `<h2>Manga bookshelf</h2><form id="addseries" class="row" style="margin-bottom:14px"><input name="t" list="mangalist" required placeholder="Series you own" aria-label="Series you own" style="flex:1;min-width:200px"><datalist id="mangalist">${[...m.values()].filter(i=>i.type==='manga').map(i=>`<option value="${esc(i.title)}">`).join('')}</datalist><button class="primary">Add to shelf</button></form>
+  return `<h2>Manga bookshelf</h2>${spentHTML()}<form id="addseries" class="row" style="margin-bottom:14px"><input name="t" list="mangalist" required placeholder="Series you own" aria-label="Series you own" style="flex:1;min-width:200px"><datalist id="mangalist">${[...m.values()].filter(i=>i.type==='manga').map(i=>`<option value="${esc(i.title)}">`).join('')}</datalist><button class="primary">Add to shelf</button></form>
   <div class="bookcase">${slots}</div>${mine.length?'':'<p class="note">Your shelves are empty. Add a series above, then tap the volume numbers you own.</p>'}`;
 },
 diary(){return `<h2>Journal</h2>${entries()||'<div class="empty">No entries yet.<p><button class="primary" data-view="anime">Pick a title</button></p></div>'}`},
@@ -246,6 +246,9 @@ function volumeSheet(it){
   <p class="note">Tap the volumes you own. You have ${owned.size} of ${total}.</p>
   <form id="range" class="row"><label>From volume<input name="a" type="number" min="1" max="300" required style="width:110px"></label><label>To volume<input name="z" type="number" min="1" max="300" required style="width:110px"></label><button>Add range</button><label>Volumes in the series<input id="total" type="number" min="1" max="300" value="${total}" style="width:110px"></label></form>
   <div class="vols">${Array.from({length:total},(_,i)=>i+1).map(v=>`<button class="${owned.has(v)?'on':''}" data-vol="${v}" aria-pressed="${owned.has(v)}">${v}</button>`).join('')}</div>
+  <h3>What I paid</h3><p class="note">Total for this series: <strong>${esc(totals((b.buys||[]).map(x=>[x.cur,x.price])))}</strong></p>
+  ${(b.buys||[]).map((x,n)=>`<div class="entry manga"><div class="row"><strong>${esc(x.what)}</strong><span>${esc(money(x.cur,x.price))}</span><span class="note">${esc(x.note)}</span><input type="date" data-buydate="${n}" value="${esc(x.date)}" aria-label="Date bought"><button data-unbuy="${n}">Delete</button></div></div>`).join('')}
+  <form id="buy" class="row"><label>Bought as<select name="what"><option>Box set</option><option>Single volume</option><option>Several volumes</option><option>Used set</option><option>Other</option></select></label><label>Price<input name="price" type="number" min="0" step="any" required style="width:120px"></label><label>Currency<select name="cur">${currencyOptions()}</select></label><label>Date<input name="date" type="date"></label><label>Note<input name="note" maxlength="80" placeholder="Shop, edition…"></label><label>Includes volume<input name="a" type="number" min="1" max="300" style="width:100px"></label><label>to<input name="z" type="number" min="1" max="300" style="width:100px"></label><button class="primary">Add purchase</button></form>
   <h3>Show your real spines</h3>
   <p class="note">Line the volumes up in order, take one straight-on photo, and crop it tightly to just the spines. Say which volumes are in it and it gets sliced into one spine each.</p>
   <form id="spines" class="row"><label>First volume<input name="a" type="number" min="1" max="300" required style="width:110px"></label><label>Last volume<input name="z" type="number" min="1" max="300" required style="width:110px"></label><label>Cropped photo<input name="f" type="file" accept="image/*" required></label><button class="primary">Put on shelf</button></form>
@@ -320,6 +323,7 @@ document.addEventListener('click',async ev=>{
   if(d.edit){const e=rec('diary',d.edit);if(e)e.key.startsWith('item-')?openItem(e.key,d.edit):open(e.key,{edit:d.edit});return}
   if(d.del){if(!d.sure){d.sure=1;b.textContent='Press again to delete';return}
     save('diary',d.del,null);if(ui.edit===d.del)ui.edit=null;render();if($('#dlg').open)ui.item?itemSheet():refreshSheet();return}
+  if(d.unbuy!==undefined){if(!d.sure){d.sure=1;b.textContent='Press again to delete';return}const buys=[...(rec('books',ui.open)?.buys||[])];buys.splice(+d.unbuy,1);setBook(ui.open,{buys});refreshSheet();render();return}
   if(d.vol){const owned=new Set((rec('books',ui.open)?.owned||[]).map(Number)),v=+d.vol;owned.has(v)?owned.delete(v):owned.add(v);setBook(ui.open,{owned:[...owned]});refreshSheet();render();return}
   if(d.char!==undefined){const it=all().get(ui.open),id=keyOf('c',it.key+d.char),pic=(extra[it.key]?.chars||[]).find(c=>norm(c.name)===norm(d.char));
     save('chars',id,rec('chars',id)?null:{name:d.char,key:it.key,title:it.title,type:it.type,img:pic?.img||''});if(!rec('lib',it.key))patch(it.key,{});refreshSheet();render();return}
@@ -339,6 +343,11 @@ document.addEventListener('submit',ev=>{
   if(f.id==='add'){const t=el.title.value.trim();if(!t)return;const key=addTitle({type:el.type.value,title:t});render();open(key)}
   if(f.id==='addseries'){const t=el.t.value.trim();if(!t)return;const key=addTitle({type:'manga',title:t});if(!rec('books',key))setBook(key,{});render();open(key,{vols:true})}
   if(f.id==='range'){let a=+el.a.value,z=+el.z.value;if(a>z)[a,z]=[z,a];const owned=new Set((rec('books',ui.open)?.owned||[]).map(Number));for(let v=Math.max(1,a);v<=Math.min(300,z);v++)owned.add(v);setBook(ui.open,{owned:[...owned]});refreshSheet();render()}
+  if(f.id==='buy'){const b=rec('books',ui.open),owned=new Set((b?.owned||[]).map(Number));
+    let first=+el.a.value,last=+el.z.value||first;first=first||last;if(first>last)[first,last]=[last,first];
+    if(first)for(let v=Math.max(1,first);v<=Math.min(300,last);v++)owned.add(v);
+    try{localStorage.setItem('kiroku-currency',el.cur.value)}catch(e){}
+    setBook(ui.open,{owned:[...owned],buys:[...(b?.buys||[]),{what:el.what.value,price:+el.price.value,cur:el.cur.value,date:el.date.value,note:[el.note.value.trim(),first?(first===last?'vol. '+first:'vols. '+first+'–'+last):''].filter(Boolean).join(', ')}]});refreshSheet();render()}
   if(f.id==='spines'){const key=ui.open,first=+el.a.value,last=+el.z.value,n=last-first+1;
     if(n<1||n>60){$('#spinemsg').textContent='Choose 1 to 60 volumes, first to last.';return}
     slice(el.f.files[0],n).then(cuts=>{if(ui.open!==key||!ui.vols)return;const b=rec('books',key),spines={...(b?.spines||{})},owned=new Set((b?.owned||[]).map(Number));
