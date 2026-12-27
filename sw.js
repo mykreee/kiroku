@@ -1,4 +1,4 @@
-const CACHE='kiroku-v8';
+const CACHE='kiroku-v9';
 const FILES=['./','index.html','style.css','app.js','collections.js','details.js','receipt.js','catalog.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));

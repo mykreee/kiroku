@@ -246,6 +246,7 @@ function volumeSheet(it){
   const total=Math.min(300,Math.max(Number(b.total)||rec('lib',it.key)?.total||extra[it.key]?.total||20,...owned));
   $('#dlg').innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(it.title)}</h2><button data-act="close">Close</button></div>
   <label style="max-width:220px">Language of this set<select id="blang">${SELECTS.Language.filter(o=>o!=='Both').map(o=>`<option value="${o}" ${o===(b.lang||'')?'selected':''}>${o||'Not set'}</option>`).join('')}</select></label>
+  <div class="row" style="margin-top:10px"><label>Spine color<input type="color" id="bcolor" value="${safeColor(colorOf(it))||'#7a3b5e'}" style="width:90px;height:40px;padding:3px"></label><button data-act="autocolor">Use automatic color</button></div>
   <p class="note">Tap the volumes you own. You have ${owned.size} of ${total}.</p>
   <form id="range" class="row"><label>From volume<input name="a" type="number" min="1" max="300" required style="width:110px"></label><label>To volume<input name="z" type="number" min="1" max="300" required style="width:110px"></label><button>Add range</button><label>Volumes in the series<input id="total" type="number" min="1" max="300" value="${total}" style="width:110px"></label></form>
   <div class="vols">${Array.from({length:total},(_,i)=>i+1).map(v=>`<button class="${owned.has(v)?'on':''}" data-vol="${v}" aria-pressed="${owned.has(v)}">${v}</button>`).join('')}</div>
@@ -340,6 +341,7 @@ document.addEventListener('click',async ev=>{
   if(a==='fav'){patch(ui.open,{fav:!rec('lib',ui.open)?.fav});refreshSheet();render()}
   if(a==='review'){patch(ui.open,{review:$('#rv').value});$('#rvmsg').textContent='Saved';render()}
   if(a==='nospines'){setBook(ui.open,{spines:{}});refreshSheet();render()}
+  if(a==='autocolor'){setBook(ui.open,{color:''});refreshSheet();render()}
   if(a==='unshelve'){if(!d.sure){d.sure=1;b.textContent='Press again to remove';return}save('books',ui.open,null);$('#dlg').close();render()}
   if(a==='disconnect'){cfg={};store('nightshelf-sync',cfg);syncMessage='Disconnected. Your shelf is still on this device.';render()}
   if(a==='install'&&installEvent){installEvent.prompt();installEvent=null;render()}
@@ -386,6 +388,7 @@ document.addEventListener('change',async ev=>{
   if(t.id==='st'){patch(ui.open,{status:t.value});render()}
   if(t.id==='rt'){patch(ui.open,{rating:+t.value});render()}
   if(t.id==='blang'){setBook(ui.open,{lang:t.value});refreshSheet();render()}
+  if(t.id==='bcolor'){setBook(ui.open,{color:t.value});refreshSheet();render()}
   if(t.id==='total'){setBook(ui.open,{total:Math.min(300,Math.max(1,+t.value||1))});refreshSheet()}
   if(t.id==='cover'&&t.files[0]){const key=ui.open;try{patch(key,{cover:await shrink(t.files[0])});refreshSheet();render()}catch(e){$('#status').textContent='That image could not be read.'}}
   if(t.id==='imp'&&t.files[0]){try{const j=JSON.parse(await t.files[0].text());if(!j.lib&&!j.diary&&!j.items)throw 0;
