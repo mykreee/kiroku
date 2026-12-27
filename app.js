@@ -149,7 +149,7 @@ async function enrich(key){
 /* ---------- views ---------- */
 function poster(it){
   const h=hash(it.title),u=rec('lib',it.key)||{},src=art(it);
-  return `<div class="poster ${it.type}" data-art="${esc(it.key)}" style="--h:${h%360};--x:${(h>>9)%90-50}%">${src?`<img alt="" loading="lazy" src="${esc(src)}">`:''}<i>${TYPES[it.type][1]}</i>${u.fav?'<span class="heart">♥</span>':''}<b>${esc(it.title)}</b></div>`;
+  return `<div class="poster ${it.type}" data-art="${esc(it.key)}" style="--h:${h%360};--x:${(h>>9)%90-50}%">${src?`<img alt="" loading="lazy" src="${esc(src)}">`:''}${u.fav?'<span class="heart">♥</span>':''}<b>${esc(it.title)}</b></div>`;
 }
 function card(it){const u=rec('lib',it.key)||{};return `<button class="card ${it.type}" data-open="${esc(it.key)}" aria-label="${esc(it.title)}">${poster(it)}<div class="meta"><span class="tag">${TYPES[it.type][0]}</span><span class="${u.rating?'stars':''}">${u.rating?stars(u.rating):esc(it.year||'')}</span></div></button>`}
 const grid=(l,empty)=>l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<div class="empty">${empty}</div>`;
